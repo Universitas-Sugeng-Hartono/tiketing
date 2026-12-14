@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProjectPlanController;
 use App\Http\Controllers\PublicTicketController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +29,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/users/{user}/avatar', [ProfileController::class, 'avatar'])->name('users.avatar');
+
+    // Modul Project Plans (Timeline)
+    Route::prefix('project-plans')->name('project-plans.')->group(function () {
+        Route::get('/', [ProjectPlanController::class, 'index'])->name('index');
+        Route::get('/create', [ProjectPlanController::class, 'create'])->name('create');
+        Route::post('/', [ProjectPlanController::class, 'store'])->name('store');
+        Route::get('/{projectPlan}/edit', [ProjectPlanController::class, 'edit'])->name('edit');
+        Route::put('/{projectPlan}', [ProjectPlanController::class, 'update'])->name('update');
+        Route::delete('/{projectPlan}', [ProjectPlanController::class, 'destroy'])->name('destroy');
+    });
 
     // Modul Tiketing
     Route::get('/tickets/my', [TicketController::class, 'myTickets'])->name('tickets.my');
