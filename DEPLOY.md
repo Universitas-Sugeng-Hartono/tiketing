@@ -114,3 +114,15 @@ php artisan config:cache
 Opsional hapus salinan lokal setelah sukses: `--delete` (hati-hati; pastikan backup).
 
 Path di database **tidak berubah** — hanya lokasi fisik file yang pindah.
+
+## 4. Planning Digital Transformation (Timeline Rencana)
+
+Setelah pull yang menambah menu + impor Excel:
+
+```bash
+php artisan migrate --force
+php artisan project-plans:import --fresh
+```
+
+File sumber: `database/data/planning_digital_transformation.xlsx`.
+Kepala IT (`supervisor-it`) dan Admin IT / Ardy (`admin-it`) bisa menambah, mengubah, dan menghapus item di menu Timeline Rencana.

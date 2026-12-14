@@ -1039,6 +1039,7 @@
         <div @click.outside="addProblemModal = false"
              class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150"
              x-data="{
+                 saving: false,
                  existingWeight: {{ $totalWeightConfigured }},
                  rows: [
                      { title: '', weight_percent: {{ max(0, min(100, 100 - $totalWeightConfigured)) ?: 30 }} }
@@ -1073,6 +1074,7 @@
             </div>
 
             <form id="addProblemForm" action="{{ route('tickets.problems.store', $ticket) }}" method="POST"
+                  @submit="if (saving) { $event.preventDefault(); return false } saving = true"
                   class="flex-1 overflow-y-auto p-6 space-y-3.5 text-xs">
                 @csrf
 
@@ -1123,8 +1125,10 @@
                     Batal
                 </button>
                 <button type="submit" form="addProblemForm"
-                        class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs">
-                    Simpan Masalah &amp; Bobot %
+                        :disabled="saving"
+                        class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs disabled:opacity-60 disabled:cursor-wait">
+                    <span x-show="!saving">Simpan Masalah &amp; Bobot %</span>
+                    <span x-show="saving" x-cloak>Menyimpan...</span>
                 </button>
             </div>
         </div>

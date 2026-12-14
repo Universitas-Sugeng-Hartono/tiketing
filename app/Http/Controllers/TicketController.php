@@ -1825,6 +1825,11 @@ class TicketController extends Controller
             return back()->with('error', 'Hanya kepala yang dapat menetapkan masalah pada tiket ini.');
         }
 
+        $problemLock = 'ticket-problems:'.$user->id.':'.$ticket->id.':'.md5(json_encode($request->only(['items', 'title'])));
+        if (! Cache::add($problemLock, 1, now()->addSeconds(8))) {
+            return back()->with('success', 'Poin pekerjaan sudah tersimpan.');
+        }
+
         // Mode 1: Input terstruktur (items[][title] & items[][weight_percent]) dengan bobot %
         if (is_array($request->input('items'))) {
             $savedCount = $this->saveStructuredProblemItems($ticket, $user, $request->input('items', []));
